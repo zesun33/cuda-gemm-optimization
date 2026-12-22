@@ -1,20 +1,18 @@
-# CUDA GEMM optimization ladder
+# CUDA GEMM on the RTX A5000
 
 <!-- BEGIN GENERATED PROJECT GUIDE -->
 
-## Purpose and first steps
+## CUDA matrix multiplication
 
-Compare checked FP32 GEMM kernels with strict FP32 cuBLAS.
+Benchmark five FP32 matrix multiplication implementations on an RTX A5000.
 
-**Who it is for:** Learners and GPU engineers comparing matrix-multiplication implementations.
+CUDA events and a kernel trace measure the impact of shared-memory and register tiling. The comparison includes small, square and rectangular inputs.
 
-**First task:** Read the recorded comparison, then run the checked GEMM executable on your own selected GPU.
+At 1024³, register tiling reached 8.10 TFLOP/s, versus 1.70 for the naive kernel and 14.07 for cuBLAS. At 128³, the naive kernel was faster than register tiling.
 
-**What to expect:** Shape-specific results for naive, shared and register tiling and strict FP32 cuBLAS.
+[Register tiling results](results/2026-12-22-rtx-a5000/README.md)
 
-**Current scope:** RTX A5000 CUDA events and kernel traces cover five implementations. The 4×4 register tile reached 8.10 TFLOP/s at 1024³ and lost to naive at 128³.
-
-**Start here:** [Register tiling experiment](results/2026-12-22-rtx-a5000/README.md).
+Compare the register-tiled kernel with the naive kernel and strict FP32 cuBLAS at the same matrix size.
 
 **Related projects:** [kernel-forge](https://github.com/zesun33/kernel-forge), [cuda-memory-benchmark](https://github.com/zesun33/cuda-memory-benchmark).
 
@@ -46,7 +44,7 @@ At 1024³, median kernel throughput was **1.694 TFLOP/s naive**, **2.194 TFLOP/s
 - [Latency, throughput, errors, and speedups](results/2026-10-03-rtx-a5000/summary.csv)
 - [Method and limitations](BENCHMARKS.md)
 
-The existing `01_naive_gemm` remains a standalone learning baseline. Its illustrative output below is not the source of the recorded comparison above.
+The existing `01_naive_gemm` remains a standalone baseline. Its illustrative output below is not the source of the recorded comparison above.
 
 # Quick Start Guide
 
